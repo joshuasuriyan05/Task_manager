@@ -63,84 +63,53 @@ async function loadTasks() {
                     </Link>
             </div>
 
-            <Card>
-                {loading ? (
-                    <LoadingMessage message="Loading products..." />
-                ) : error ? (
-                    <ErrorMessage message={error} />
-                ) : products.length === 0 ? (
-                    <EmptyState
-                        title="No products found"
-                        description="Please add some products."
-                    />
-                ) : (
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left">
-                            <thead>
-                                <tr className="bg-slate-800 text-cyan-300">
-                                    <th className="px-6 py-4">SKU</th>
-                                    <th className="px-6 py-4">Name</th>
-                                    <th className="px-6 py-4">Price</th>
-                                    <th className="px-6 py-4">Stock</th>
-                                    <th className="px-6 py-4">Actions</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                {products.map((product) => (
-                                    <tr
-                                        key={product.id}
-                                        className="border-b border-slate-700 hover:bg-slate-800/40"
-                                    >
-                                        <td className="px-6 py-4 font-semibold text-cyan-300">
-                                            {product.sku}
-                                        </td>
-
-                                        <td className="px-6 py-4 font-semibold text-white">
-                                            {product.name}
-                                        </td>
-
-                                        <td className="px-6 py-4 font-semibold text-green-400">
-                                            {formatPrice(product.price)}
-                                        </td>
-
-                                        <td className="px-6 py-4 font-semibold text-yellow-300">
-                                            {product.stockQty}
-                                        </td>
-
-                                        <td className="px-6 py-4">
-                                            {isAdmin ? (
-                                                <div className="flex gap-3">
-                                                    <Link
-                                                        to={`/products/${product.id}/edit`}
-                                                        className="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
-                                                    >
-                                                        Update
-                                                    </Link>
-
-                                                    <button
-                                                        onClick={() =>
-                                                            handleDelete(product.id)
-                                                        }
-                                                        className="rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"
-                                                    >
-                                                        Delete
-                                                    </button>
-                                                </div>
-                                            ) : (
-                                                <span className="text-slate-400">
-                                                    View Only
-                                                </span>
-                                            )}
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                )}
-            </Card>
+      {loading ? (
+        <div className="rounded-xl border border-slate-700 bg-slate-900/80 p-6 text-cyan-200">
+          Loading tasks...
         </div>
-    );
-};
+      ) : error ? (
+        <div className="rounded-xl border border-red-600 bg-red-950/80 p-6 text-red-200">
+          {error}
+        </div>
+      ) : tasks.length === 0 ? (
+        <div className="rounded-xl border border-slate-700 bg-slate-900/80 p-6 text-slate-300">
+          <h3 className="text-xl font-semibold text-white">No tasks found</h3>
+          <p className="mt-2">Create a new task to get started.</p>
+        </div>
+      ) : (
+        <div className="overflow-x-auto rounded-xl border border-slate-700 bg-slate-950/80">
+          <table className="min-w-full divide-y divide-slate-700 text-left text-sm text-slate-200">
+            <thead className="bg-slate-900 text-slate-300">
+              <tr>
+                <th className="px-6 py-3">Title</th>
+                <th className="px-6 py-3">Description</th>
+                <th className="px-6 py-3">Status</th>
+                <th className="px-6 py-3">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-700">
+              {tasks.map((task) => (
+                <tr key={task.id} className="hover:bg-slate-800/40">
+                  <td className="px-6 py-4 font-medium text-white">{task.title}</td>
+                  <td className="px-6 py-4 text-slate-300">{task.description}</td>
+                  <td className="px-6 py-4 text-slate-200">{task.status}</td>
+                  <td className="px-6 py-4">
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(task.id)}
+                      className="rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-700"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default TaskPage;
